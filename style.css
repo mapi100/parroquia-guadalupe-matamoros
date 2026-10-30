@@ -1,796 +1,328 @@
-* {
-    box-sizing: border-box;
+/* Paleta y tipografía locales: funciona sin conexión ni dependencias. */
+:root {
+    color-scheme: light;
+    --paper: #fce4ee;
+    --surface: #fffdfd;
+    --ink: #392d34;
+    --muted: #715d67;
+    --wine: #882e50;
+    --green: #704258;
+    --gold: #cf8ba5;
+    --line: #efd3df;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-
-/* ========================================
-   GENERAL
-   ======================================== */
-
+* { box-sizing: border-box; }
 body {
     margin: 0;
-
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 18px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
     line-height: 1.65;
-
-    background-color: #ffd6e8;
-    color: #2b2b2b;
+    -webkit-font-smoothing: antialiased;
 }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { text-wrap: balance; }
+::selection { background: #ead7d9; color: #42202a; }
 
-
-/* ========================================
-   HEADER
-   ======================================== */
-
+/* Encabezado: la imagen acompaña al título sin desplazar la información. */
 .parish-header {
-    background-color: #ffffff;
-
-    border-bottom: 4px solid #8b1e1e;
-
-    padding: 22px 20px;
+    position: relative;
+    overflow: hidden;
+    background: #fff2f7;
+    border-top: 5px solid var(--wine);
+    border-bottom: 1px solid #e7bacd;
 }
-
-
+.parish-header::after {
+    content: "";
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    right: max(calc((100vw - 1080px) / 2 - 100px), -160px);
+    top: -72px;
+    border: 1px solid #edc8d8;
+    border-radius: 50%;
+    pointer-events: none;
+}
 .header-content {
-    width: 90%;
-    max-width: 1000px;
-
-    margin: auto;
-
+    position: relative;
+    z-index: 1;
     display: grid;
-    grid-template-columns: 170px 1fr 170px;
-
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 48px;
     align-items: center;
-
-    gap: 20px;
-}
-
-
-.header-space {
-    width: 170px;
-}
-
-
-.header-text {
-    text-align: center;
-}
-
-
-header h1 {
-    margin: 6px 0;
-
-    font-size: 42px;
-    line-height: 1.15;
-    font-weight: 700;
-
-    color: #8b1e1e;
-}
-
-
-header h2 {
-    margin: 5px 0;
-
-    font-size: 25px;
-    line-height: 1.3;
-    font-weight: 700;
-
-    color: #2f4f88;
-}
-
-
-.header-virgin {
-    width: 190px;
-    height: 240px;
-
-    object-fit: contain;
-
-    justify-self: center;
-}
-
-
-/* ========================================
-   CONTENEDOR PRINCIPAL
-   ======================================== */
-
-.container {
-    width: 90%;
-    max-width: 1000px;
-
+    width: min(1080px, calc(100% - 80px));
     margin: auto;
+    padding: 34px 0 38px;
+}
+/* Dos ramas en los márgenes de pantallas amplias; el título queda libre. */
+.parish-header::before, .header-space {
+    content: "";
+    position: absolute;
+    width: 155px;
+    height: 280px;
+    background: url("images/rosas-rama.png") center / contain no-repeat;
+    pointer-events: none;
+    opacity: .9;
+}
+.parish-header::before {
+    left: max(calc((100% - 1400px) / 2), 4px);
+    bottom: -22px;
+    transform: rotate(-14deg);
+}
+.header-space {
+    display: block;
+    right: -166px;
+    bottom: -22px;
+    transform: scaleX(-1) rotate(-14deg);
+}
+.header-text h2 {
+    margin: 0;
+    color: var(--green);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .07em;
+}
+.header-text h2:first-child { margin-bottom: 14px; }
+.header-text h1 {
+    max-width: 690px;
+    margin: 0 0 20px;
+    font-family: var(--serif);
+    font-size: clamp(32px, 3.8vw, 48px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -.035em;
+    color: var(--wine);
+}
+.header-virgin {
+    width: 320px;
+    height: 320px;
+    max-width: none;
+    justify-self: center;
+    object-fit: contain;
+    filter: drop-shadow(0 9px 12px #75643a15);
 }
 
-
-/* ========================================
-   SECCIONES GENERALES
-   ======================================== */
-
+/* Superficies claras, líneas discretas y jerarquía constante. */
+.container { width: min(1080px, calc(100% - 80px)); margin: 36px auto 48px; }
 section {
     position: relative;
-
-    background-color: #ffffff;
-
-    margin: 30px auto;
-    padding: 38px 42px;
-
-    border-radius: 10px;
-
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    margin: 0 0 24px;
+    padding: 30px 34px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
 }
-
-
-section > * {
-    position: relative;
-
-    z-index: 2;
-}
-
-
 section h2 {
-    margin-top: 0;
-    margin-bottom: 26px;
-
-    text-align: center;
-
-    font-size: 33px;
+    margin: 0 0 26px;
+    color: var(--wine);
+    font-family: var(--serif);
+    font-size: 30px;
     line-height: 1.2;
-    font-weight: 700;
-
-    color: #8b1e1e;
+    font-weight: 400;
+    letter-spacing: -.025em;
 }
-
-
-/* ========================================
-   ROSAS
-   ======================================== */
-
-.with-roses {
-    overflow: visible;
-}
-
-
+/* Rosa del sitio original, próxima al vértice y fuera del texto. */
+.with-roses { isolation: isolate; padding-top: 48px; }
+.with-roses > * { position: relative; z-index: 1; }
+.with-roses h2 { text-align: center; margin-inline: 60px; }
 .with-roses::before,
 .with-roses::after {
     content: "";
-
     position: absolute;
-
-    width: 160px;
-    height: 160px;
-
-    background-image: url("images/rosa.png");
-    background-size: 150% 150%;
-    background-position: top left;
-    background-repeat: no-repeat;
-
+    top: -19px;
+    width: 100px;
+    height: 100px;
+    background: url("images/rosa.png") left top / 200% 200% no-repeat;
     pointer-events: none;
-
-    z-index: 1;
+    z-index: 0;
 }
-
-
-.with-roses::before {
-    top: -34px;
-    left: -34px;
-}
-
-
-.with-roses::after {
-    right: -34px;
-    bottom: -34px;
-
-    transform: rotate(180deg);
-}
-
-
-/* Rosas de Confesiones y Adoración */
-
-.small-roses::before,
-.small-roses::after {
-    width: 135px;
-    height: 135px;
-}
-
-
-.small-roses::before {
-    top: -28px;
-    left: -28px;
-}
-
-
-.small-roses::after {
-    right: -28px;
-    bottom: -28px;
-}
-
-
-/* ========================================
-   HORARIOS DE MISA
-   ======================================== */
-
-.mass-section {
-    padding: 44px 42px 36px;
-}
-
-
-.mass-grid {
-    display: grid;
-
-    grid-template-columns: repeat(2, 1fr);
-
-    gap: 25px;
-}
-
-
-.mass-card {
-    background-color: #eef4fb;
-
-    border-left: 5px solid #2f4f88;
-
-    padding: 25px;
-
-    text-align: center;
-}
-
-
+.with-roses::before { left: -12px; }
+.with-roses::after { right: -12px; transform: scaleX(-1); }
+.small-roses::before { width: 78px; height: 78px; top: -16px; }
+.small-roses::after { display: none; }
+.small-roses:last-child::before { left: auto; right: -12px; transform: scaleX(-1); }
+.mass-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
+.mass-card { min-width: 0; }
+.mass-card + .mass-card { border-left: 1px solid var(--line); padding-left: 34px; }
 .mass-card h3 {
-    margin-top: 0;
-    margin-bottom: 22px;
-
-    font-size: 23px;
-    line-height: 1.3;
-    font-weight: 700;
-
-    color: #2f4f88;
+    margin: 0 0 12px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--green);
+    color: var(--green);
+    font-size: 18px;
+    font-weight: 650;
 }
-
-
 .mass-day {
-    margin-bottom: 16px;
-}
-
-
-.mass-day strong {
-    display: block;
-
-    margin-bottom: 2px;
-
-    font-size: 19px;
-    line-height: 1.3;
-    font-weight: 700;
-
-    color: #8b1e1e;
-}
-
-
-.mass-day span {
-    display: block;
-
-    font-size: 18px;
-    line-height: 1.45;
-}
-
-
-.sunday-masses span {
-    margin-bottom: 5px;
-}
-
-
-/* ========================================
-   INFORMACIÓN GENERAL
-   ======================================== */
-
-.info {
-    text-align: center;
-
-    font-size: 18px;
-    line-height: 1.7;
-}
-
-
-.info p {
-    margin: 14px 0;
-}
-
-
-.info strong {
-    font-weight: 700;
-}
-
-
-/* ========================================
-   CONFESIONES Y ADORACIÓN
-   ======================================== */
-
-.sacrament-grid {
     display: grid;
-
-    grid-template-columns: repeat(2, 1fr);
-
-    gap: 25px;
-
-    margin: 30px auto;
-}
-
-
-.sacrament-grid section {
-    height: 100%;
-
-    margin: 0;
-}
-
-
-/* ========================================
-   CLERO
-   ======================================== */
-
-.clergy-grid {
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 25px;
-}
-
-
-.clergy-card {
-    background-color: #fff8fb;
-
-    border-top: 5px solid #8b1e1e;
-    border-radius: 6px;
-
-    padding: 25px 20px;
-
-    text-align: center;
-}
-
-
-.clergy-card h3 {
-    margin-top: 0;
-    margin-bottom: 14px;
-
-    font-size: 23px;
-    line-height: 1.3;
-    font-weight: 700;
-
-    color: #2f4f88;
-}
-
-
-.clergy-card p {
-    margin: 8px 0;
-
-    font-size: 18px;
-    line-height: 1.5;
-}
-
-
-.clergy-card strong {
-    font-weight: 700;
-
-    color: #8b1e1e;
-}
-
-
-/* ========================================
-   SECCIÓN DE INFORMACIÓN
-   ======================================== */
-
-.information-section {
-    padding: 35px 50px;
-}
-
-
-.information-layout {
-    width: 100%;
-
-    display: grid;
-
-    grid-template-columns: 1.15fr 1fr;
-
-    align-items: stretch;
-
-    gap: 45px;
-}
-
-
-/* TEXTO */
-
-.information-text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
-    text-align: left;
-
-    font-size: 18px;
-    line-height: 1.7;
-}
-
-
-.information-text h2 {
-    margin: 0 0 26px 0;
-
-    text-align: left;
-
-    font-size: 33px;
-    line-height: 1.2;
-    font-weight: 700;
-
-    color: #8b1e1e;
-}
-
-
-.information-text p {
-    margin: 16px 0;
-}
-
-
-.information-text strong {
-    font-size: 19px;
-    font-weight: 700;
-
-    color: #8b1e1e;
-}
-
-
-/* FOTO DE LA PARROQUIA */
-
-.information-image {
-    display: flex;
-    align-self: stretch;
-    justify-content: center;
-}
-
-
-.information-image img {
-    width: 100%;
-    height: 100%;
-
-    min-height: 330px;
-
-    object-fit: cover;
-    object-position: center top;
-
-    border-radius: 18px;
-
-    box-shadow:
-        0 4px 14px rgba(0, 0, 0, 0.16);
-
-    display: block;
-}
-
-
-/* ========================================
-   LINKS
-   ======================================== */
-
-a {
-    color: #2f4f88;
-
-    font-size: 17px;
-}
-
-
-a:hover {
-    color: #8b1e1e;
-}
-
-
-/* ========================================
-   FOOTER
-   ======================================== */
-
-footer {
-    margin-top: 40px;
-
-    padding: 25px 15px;
-
-    background-color: #8b1e1e;
-    color: #ffffff;
-
-    text-align: center;
-
+    grid-template-columns: minmax(95px, .85fr) minmax(0, 1.6fr);
+    gap: 8px 16px;
+    align-items: baseline;
+    padding: 9px 0;
+    border-bottom: 1px solid #f3e2e9;
     font-size: 16px;
-    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+}
+.mass-day:last-child { border-bottom: 0; }
+.mass-day strong { font-weight: 600; }
+.mass-day > span { text-align: right; }
+.sunday-masses { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 13px; }
+.sunday-masses strong { grid-column: 1 / -1; margin-bottom: 2px; }
+.sunday-masses > span {
+    padding: 5px 12px;
+    background: #fbeaf1;
+    border: 1px solid #f0d5e1;
+    border-radius: 5px;
+    text-align: center;
+    color: var(--green);
 }
 
+/* Confesiones y adoración: dos bloques con la misma importancia. */
+.sacrament-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 24px; }
+.sacrament-grid section { min-width: 0; margin: 0; padding-top: 42px; border-top: 3px solid var(--gold); }
+.sacrament-grid h2 { font-size: 27px; margin-bottom: 18px; }
+.info p { margin: 4px 0; font-variant-numeric: tabular-nums; }
+.info p:first-child { margin-bottom: 10px; color: var(--green); }
+.info strong { font-weight: 600; }
 
-footer p {
-    margin: 8px 0;
+/* El clero se presenta sin tarjetas anidadas ni adornos que distraigan. */
+.clergy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+.clergy-card { min-width: 0; }
+.clergy-card + .clergy-card { padding-left: 26px; border-left: 1px solid var(--line); }
+.clergy-card h3 { margin: 0 0 10px; color: var(--green); font-size: 14px; font-weight: 600; }
+.clergy-card p { margin: 0; line-height: 1.55; }
+.clergy-card strong { font-family: var(--serif); font-size: 21px; font-weight: 400; }
+
+/* Contacto: lectura directa y fotografía sin deformación. */
+.information-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 44px; align-items: start; }
+.information-text { min-width: 0; }
+.information-text h2 { margin-bottom: 20px; }
+.information-text p { margin: 0; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.information-text p:first-of-type { padding-top: 0; }
+.information-text p:last-child { border: 0; padding-bottom: 0; }
+.information-text strong { color: var(--green); font-size: 14px; font-weight: 650; }
+.information-image { position: sticky; top: 24px; margin-top: 2px; }
+.information-image img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; border-radius: 9px; }
+a { color: var(--wine); text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+a:hover { color: var(--green); text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; border-radius: 2px; }
+footer { position: relative; isolation: isolate; overflow: hidden; padding: 27px 24px; background: var(--wine); color: #fff8fb; text-align: center; font-size: 14px; }
+footer p { margin: 3px 0; }
+footer p:first-child { font-family: var(--serif); font-size: 20px; }
+footer p:last-child { margin-top: 12px; font-size: 12px; }
+
+/* Una rama pequeña acompaña al clero, dejando los nombres despejados. */
+.clergy-section { isolation: isolate; }
+.clergy-section > * { position: relative; z-index: 1; }
+.clergy-section h2 { padding-right: 78px; }
+.clergy-section::after {
+    content: "";
+    position: absolute;
+    top: -22px;
+    right: 14px;
+    width: 76px;
+    height: 106px;
+    background: url("images/rosas-rama.png") center / contain no-repeat;
+    transform: rotate(18deg);
+    pointer-events: none;
+    z-index: 0;
 }
 
-
-/* ========================================
-   CELULAR
-   ======================================== */
-
-@media (max-width: 700px) {
-
-    /* GENERAL */
-
-    body {
-        font-size: 18px;
-        line-height: 1.6;
-    }
-
-
-    .container {
-        width: 94%;
-    }
-
-
-    /* HEADER */
-
-/* HEADER */
-
-    .parish-header {
-        padding: 20px 14px;
-    }
-
-    .header-content {
-        width: 100%;
-
-        display: grid;
-        grid-template-columns: 1fr 95px;
-
-        align-items: center;
-
-        gap: 12px;
-    }
-
-    .header-space {
-        display: none;
-    }
-
-    .header-text {
-        text-align: left;
-    }
-
-    .header-text h1 {
-        margin: 7px 0;
-
-        font-size: 28px;
-        line-height: 1.12;
-    }
-
-    .header-text h2 {
-        margin: 5px 0;
-
-        font-size: 18px;
-        line-height: 1.25;
-    }
-
-    .header-virgin {
-        width: 140px;
-        height: 165px;
-
-        object-fit: contain;
-
-        justify-self: end;
-    }
-
-
-    .header-text h1 {
-        font-size: 29px;
-        line-height: 1.12;
-    }
-
-
-    .header-text h2 {
-        font-size: 19px;
-        line-height: 1.25;
-    }
-
-
-    /* SECCIONES */
-
-    section {
-        margin: 22px auto;
-        padding: 32px 20px;
-    }
-
-
-    section h2 {
-        margin-bottom: 24px;
-
-        font-size: 29px;
-        line-height: 1.15;
-    }
-
-
-    /* HORARIOS DE MISA */
-
-    .mass-section {
-        padding: 36px 18px 28px;
-    }
-
-
-    .mass-grid {
-        grid-template-columns: 1fr;
-
-        gap: 20px;
-    }
-
-
-    .mass-card {
-        padding: 24px 18px;
-    }
-
-
-    .mass-card h3 {
-        font-size: 23px;
-    }
-
-
-    .mass-day {
-        margin-bottom: 18px;
-    }
-
-
-    .mass-day strong {
-        font-size: 19px;
-    }
-
-
-    .mass-day span {
-        font-size: 18px;
-    }
-
-
-    /* CONFESIONES Y ADORACIÓN */
-
-    .sacrament-grid {
-        grid-template-columns: 1fr;
-    }
-
-
-    .info {
-        font-size: 18px;
-    }
-
-
-    .info p {
-        margin: 15px 0;
-    }
-
-
-    /* CLERO */
-
-    .clergy-grid {
-        grid-template-columns: 1fr;
-
-        gap: 18px;
-    }
-
-
-    .clergy-card {
-        padding: 24px 18px;
-    }
-
-
-    .clergy-card h3 {
-        font-size: 22px;
-    }
-
-
-    .clergy-card p {
-        font-size: 18px;
-    }
-
-
-    /* ROSAS */
-
-    .with-roses::before,
-    .with-roses::after {
-        width: 88px;
-        height: 88px;
-    }
-
-
-    .with-roses::before {
-        top: -12px;
-        left: -12px;
-    }
-
-
-    .with-roses::after {
-        right: -12px;
-        bottom: -12px;
-    }
-
-
-    .small-roses::before,
-    .small-roses::after {
-        width: 80px;
-        height: 80px;
-    }
-
-
-    /* INFORMACIÓN */
-
-    .information-section {
-        padding: 30px 20px;
-    }
-
-
-    .information-layout {
-        width: 100%;
-
-        display: grid;
-
-        grid-template-columns: 1fr;
-
-        align-items: stretch;
-
-        gap: 28px;
-    }
-
-
-    .information-text {
-        text-align: center;
-
-        font-size: 18px;
-    }
-
-
-    .information-text h2 {
-        margin-bottom: 22px;
-
-        text-align: center;
-
-        font-size: 29px;
-    }
-
-
-    .information-text p {
-        margin: 15px 0;
-    }
-
-
-    .information-text strong {
-        font-size: 19px;
-    }
-
-
-    .information-image {
-        width: 100%;
-    }
-
-
-    .information-image img {
-        width: 100%;
-        height: auto;
-        min-height: 0;
-        max-height: none;
-
-        aspect-ratio: 4 / 5;
-
-        object-fit: cover;
-        object-position: center top;
-
-        border-radius: 15px;
-    }
-
-
-    /* LINKS */
-
-    a {
-        font-size: 17px;
-
-        overflow-wrap: anywhere;
-    }
-
-
-    /* FOOTER */
-
-    footer {
-        margin-top: 30px;
-
-        padding: 24px 18px;
-
-        font-size: 15px;
-        line-height: 1.55;
-    }
-
+@media (max-width: 1300px) {
+    .parish-header::before, .header-space { display: none; }
+}
+
+/* Tipografía ampliada solo en computadora; celular y tableta sin cambios. */
+@media screen and (min-width: 901px) {
+    body { font-size: 22px; }
+    .header-text h1 { font-size: 58px; }
+    .header-text h2 { font-size: 20px; }
+    section h2 { font-size: 38px; }
+    .mass-card h3 { font-size: 24px; }
+    .mass-day { font-size: 22px; }
+    .sacrament-grid h2 { font-size: 34px; }
+    .clergy-card h3, .information-text strong { font-size: 19px; }
+    .clergy-card strong { font-size: 26px; }
+    footer { font-size: 18px; }
+    footer p:first-child { font-size: 26px; }
+    footer p:last-child { font-size: 16px; }
+}
+
+@media (max-width: 900px) {
+    .header-content, .container { width: calc(100% - 48px); }
+    .header-content { grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; }
+    .header-virgin { width: 220px; height: 260px; }
+    section { padding: 26px; }
+    .mass-grid { gap: 22px; }
+    .mass-card + .mass-card { padding-left: 22px; }
+    .mass-day { grid-template-columns: 1fr; gap: 1px; }
+    .mass-day > span { text-align: left; }
+    .sunday-masses { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .sunday-masses > span { text-align: center; }
+    .clergy-grid { gap: 20px; }
+    .clergy-card + .clergy-card { padding-left: 20px; }
+    .information-layout { gap: 26px; }
+}
+
+@media (max-width: 620px) {
+    body { font-size: 16px; }
+    .header-content, .container { width: calc(100% - 32px); }
+    .header-content { grid-template-columns: minmax(0, 1fr) 104px; gap: 10px; padding: 28px 0; }
+    .header-text h1 { font-size: clamp(27px, 6.5vw, 37px); margin-bottom: 15px; }
+    .header-text h2 { font-size: 12px; letter-spacing: .035em; }
+    .header-text h2:first-child { margin-bottom: 10px; }
+    .header-virgin { width: 136px; height: 196px; }
+    .parish-header::after { width: 260px; height: 260px; top: -5px; right: -145px; }
+    .container { margin: 20px auto 28px; }
+    section { padding: 24px 20px; margin-bottom: 16px; border-radius: 10px; }
+    section h2 { font-size: 28px; margin-bottom: 22px; }
+    .with-roses, .sacrament-grid section { padding-top: 82px; }
+    .with-roses h2 { margin-inline: 0; }
+    .with-roses::before, .with-roses::after { width: 76px; height: 76px; top: -15px; }
+    .small-roses::before { width: 72px; height: 72px; }
+    .clergy-section h2 { padding-right: 50px; }
+    .clergy-section::after { width: 62px; height: 88px; right: 5px; top: -8px; }
+    .mass-grid { grid-template-columns: 1fr; gap: 24px; }
+    .mass-card + .mass-card { border-left: 0; padding-left: 0; }
+    .mass-card h3 { font-size: 17px; }
+    .mass-day { grid-template-columns: minmax(83px, .8fr) minmax(0, 1.6fr); gap: 8px; font-size: 15px; }
+    .mass-day > span { text-align: right; }
+    .sunday-masses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sunday-masses > span { text-align: center; }
+    .sacrament-grid { grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }
+    .sacrament-grid h2 { font-size: 26px; }
+    .clergy-grid { grid-template-columns: 1fr; gap: 18px; }
+    .clergy-card + .clergy-card { padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+    .clergy-card h3 { margin-bottom: 6px; }
+    .information-layout { grid-template-columns: 1fr; gap: 24px; }
+    .information-image { position: relative; top: auto; }
+    .information-image img { aspect-ratio: 1; }
+    footer { padding: 24px 20px; }
+    footer p:first-child { font-size: 18px; }
+}
+
+@media (max-width: 360px) {
+    .header-content { grid-template-columns: minmax(0, 1fr) 82px; }
+    .header-virgin { width: 106px; height: 174px; }
+    .mass-day { grid-template-columns: 1fr; gap: 2px; }
+    .mass-day > span { text-align: left; }
+    .sunday-masses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sunday-masses > span { text-align: center; }
+}
+
+@media print {
+    body { background: white; color: black; font-size: 11pt; }
+    .parish-header { background: white; border-top: 0; }
+    .header-content { padding: 10px 0; }
+    .header-virgin { width: 110px; height: 110px; }
+    .container, .header-content { width: 100%; }
+    .container { margin: 16px 0; }
+    section, .sacrament-grid section { break-inside: avoid; box-shadow: none; }
+    .with-roses::before, .with-roses::after, .parish-header::before,
+    .parish-header::after, .header-space, .clergy-section::after { display: none; }
+    .information-image { position: relative; top: auto; }
+    footer { background: white; color: black; border-top: 1px solid #aaa; }
 }
