@@ -12,12 +12,19 @@
     content="Sitio oficial de la Parroquia Nuestra Señora de Guadalupe en Matamoros, Tamaulipas. Consulta horarios de misa, confesiones, adoración e información parroquial."
     >
 
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:url" content="https://guadalupematamoros.org/">
+    <meta property="og:title" content="Parroquia Nuestra Señora de Guadalupe | Matamoros, Tamaulipas">
+    <meta property="og:description" content="Horarios de misa, confesiones, adoración e información parroquial.">
+    <meta property="og:image" content="https://guadalupematamoros.org/images/parroquia_dia.jpg">
+
     <link rel="icon" type="image/png" sizes="512x512"
       href="images/Logo_Diocesis_Matamoros_Reynosa_512x512.png">
 
     <link rel="apple-touch-icon"
       href="images/Logo_Diocesis_Matamoros_Reynosa_512x512.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=navidad-1">
 </head>
 
 <body>
@@ -61,6 +68,58 @@
 
 
         <!-- ========================================
+             NAVIDAD Y AÑO NUEVO (se oculta sola el 2 de enero de 2027)
+             ======================================== -->
+
+        <section class="feast-section" id="navidad" aria-labelledby="navidad-titulo">
+
+            <svg class="feast-star" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 1l3.2 19.8L47 24l-19.8 3.2L24 47l-3.2-19.8L1 24l19.800-3.2z"/></svg>
+            <h2 id="navidad-titulo">Misas de Navidad y Año Nuevo</h2>
+
+            <ul class="feast-grid">
+                <li class="feast-day">
+                    <p class="feast-date"><time datetime="2026-12-24"><span>Jueves</span> <b>24</b> <span>diciembre</span></time></p>
+                    <div class="feast-info">
+                        <h3>Nochebuena</h3>
+                        
+                        <ul class="feast-times"><li>7:00 pm</li></ul>
+                    </div>
+                </li>
+                <li class="feast-day">
+                    <p class="feast-date"><time datetime="2026-12-25"><span>Viernes</span> <b>25</b> <span>diciembre</span></time></p>
+                    <div class="feast-info">
+                        <h3>Navidad</h3>
+                        
+                        <ul class="feast-times"><li>8:00 am</li><li>12:00 pm</li><li>7:00 pm</li></ul>
+                    </div>
+                </li>
+                <li class="feast-day">
+                    <p class="feast-date"><time datetime="2026-12-31"><span>Jueves</span> <b>31</b> <span>diciembre</span></time></p>
+                    <div class="feast-info">
+                        <h3>Nochevieja</h3>
+                        <p class="feast-note">Solemnidad de Santa María, Madre de Dios</p>
+                        <ul class="feast-times"><li>7:00 pm</li></ul>
+                    </div>
+                </li>
+                <li class="feast-day">
+                    <p class="feast-date"><time datetime="2027-01-01"><span>Viernes</span> <b>1</b> <span>enero</span></time></p>
+                    <div class="feast-info">
+                        <h3>Maternidad Divina</h3>
+                        
+                        <ul class="feast-times"><li>8:00 am</li><li>12:00 pm</li><li>7:00 pm</li></ul>
+                    </div>
+                </li>
+            </ul>
+
+            <p class="feast-quote">En esta Navidad, el abrazo y el perdón tienen más valor que cualquier obsequio.</p>
+
+        </section>
+        <script>
+            if (Date.now() >= Date.parse("2027-01-02T00:00:00-06:00")) document.getElementById("navidad").hidden = true;
+        </script>
+
+
+        <!-- ========================================
              HORARIOS DE MISA
              ======================================== -->
 
@@ -79,32 +138,32 @@
 
                     <div class="mass-day">
                         <strong>Lunes</strong>
-                        <span>8:00 a.m. y 7:00 p.m.</span>
+                        <span>8:00 am y 7:00 pm</span>
                     </div>
 
                     <div class="mass-day">
                         <strong>Martes</strong>
-                        <span>8:00 a.m. y 7:00 p.m.</span>
+                        <span>8:00 am y 7:00 pm</span>
                     </div>
 
                     <div class="mass-day">
                         <strong>Miércoles</strong>
-                        <span>8:00 a.m. y 7:00 p.m.</span>
+                        <span>8:00 am y 7:00 pm</span>
                     </div>
 
                     <div class="mass-day">
                         <strong>Jueves</strong>
-                        <span>8:00 a.m. y 7:00 p.m.</span>
+                        <span>8:00 am y 7:00 pm</span>
                     </div>
 
                     <div class="mass-day">
                         <strong>Viernes</strong>
-                        <span>8:00 a.m. y 7:00 p.m.</span>
+                        <span>8:00 am y 7:00 pm</span>
                     </div>
 
                     <div class="mass-day">
                         <strong>Sábado</strong>
-                        <span>8:00 a.m.</span>
+                        <span>8:00 am</span>
                     </div>
 
                 </div>
@@ -118,21 +177,21 @@
 
                     <div class="mass-day">
                         <strong>Sábado</strong>
-                        <span>7:00 p.m.</span>
+                        <span>7:00 pm</span>
                     </div>
 
                     <div class="mass-day sunday-masses">
 
                         <strong>Domingo</strong>
 
-                        <span>7:00 a.m.</span>
-                        <span>9:00 a.m.</span>
-                        <span>10:30 a.m.</span>
-                        <span>12:00 p.m.</span>
-                        <span>2:00 p.m.</span>
-                        <span>5:00 p.m.</span>
-                        <span>6:30 p.m.</span>
-                        <span>8:00 p.m.</span>
+                        <span>7:00 am</span>
+                        <span>9:00 am</span>
+                        <span>10:30 am</span>
+                        <span>12:00 pm</span>
+                        <span>2:00 pm</span>
+                        <span>5:00 pm</span>
+                        <span>6:30 pm</span>
+                        <span>8:00 pm</span>
 
                     </div>
 
@@ -162,9 +221,9 @@
                         <strong>Miércoles, Jueves y Viernes</strong>
                     </p>
 
-                    <p>11:00 a.m. - 12:00 p.m.</p>
+                    <p>11:00 am - 12:00 pm</p>
 
-                    <p>3:30 p.m. - 4:30 p.m.</p>
+                    <p>3:30 pm - 4:30 pm</p>
 
                 </div>
 
@@ -183,7 +242,7 @@
                         <strong>Jueves</strong>
                     </p>
 
-                    <p>8:00 a.m. - 8:00 p.m.</p>
+                    <p>8:00 am - 8:00 pm</p>
 
                 </div>
 
@@ -264,27 +323,48 @@
                     <p>
                         <strong>Horario de Oficina:</strong><br>
                         Lunes a Viernes<br>
-                        9:00 a.m. - 1:00 p.m.<br>
-                        4:00 p.m. - 7:00 p.m.<br><br>
+                        9:00 am - 1:00 pm<br>
+                        4:00 pm - 7:00 pm<br><br>
 
                         Sábado<br>
-                        9:00 a.m. - 1:00 p.m.
+                        9:00 am - 1:00 pm
                     </p>
 
                     <p>
                         <strong>Horario de librería:</strong><br>
                         Lunes a viernes<br>
-                        9:00 a.m. - 1:00 p.m.<br>
-                        3:00 p.m. - 6:00 p.m.<br><br>
+                        9:00 am - 1:00 pm<br>
+                        3:00 pm - 6:00 pm<br><br>
                         Sábados y domingos<br>
-                        9:00 a.m. - 1:00 p.m.<br>
-                        3:00 p.m. - 7:00 p.m.
+                        9:00 am - 1:00 pm<br>
+                        3:00 pm - 7:00 pm
                     </p>
+
+                </div>
+
+
+                <!-- FOTO DE LA PARROQUIA -->
+
+                <div class="information-image">
+
+                    <img
+                        src="images/parroquia_dia.jpg"
+                        loading="lazy"
+                        decoding="async"
+                        alt="Parroquia Nuestra Señora de Guadalupe"
+                    >
+
+                </div>
+
+
+                <!-- CONTACTO -->
+
+                <div class="information-contact">
 
                     <p>
                         <strong>Teléfono:</strong><br>
-                        (868) 817-2866, <br>
-                        (868) 817-6118
+                        <a href="tel:+528688172866">(868) 817-2866</a><br>
+                        <a href="tel:+528688176118">(868) 817-6118</a>
                     </p>
 
                     <p>
@@ -299,7 +379,7 @@
                     <p>
                         <strong>Correo:</strong><br>
 
-                        <a href="mailto:parroquia_guadalupe_matamoros@hotmail.com">
+                        <a href="mailto:gpemat@prodigy.net.mx">
                             gpemat@prodigy.net.mx
                         </a>
                     </p>
@@ -316,20 +396,6 @@
                             Parroquia Nuestra Señora de Guadalupe Oficial Matamoros
                         </a>
                     </p>
-
-                </div>
-
-
-                <!-- FOTO DE LA PARROQUIA -->
-
-                <div class="information-image">
-
-                    <img
-                        src="images/parroquia_dia.jpg"
-                        loading="lazy"
-                        decoding="async"
-                        alt="Parroquia Nuestra Señora de Guadalupe"
-                    >
 
                 </div>
 

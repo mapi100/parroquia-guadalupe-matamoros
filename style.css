@@ -64,7 +64,7 @@ h1, h2, h3 { text-wrap: balance; }
     position: absolute;
     width: 155px;
     height: 280px;
-    background: url("images/rosas-rama.png") center / contain no-repeat;
+    background: url("images/rosas-rama.webp") center / contain no-repeat;
     pointer-events: none;
     opacity: .9;
 }
@@ -105,6 +105,25 @@ h1, h2, h3 { text-wrap: balance; }
     object-fit: contain;
     filter: drop-shadow(0 9px 12px #75643a15);
 }
+
+/* Misas de Navidad y Año Nuevo: aviso temporal, lo primero que se ve. */
+.feast-section { padding: 34px 34px 28px; border: 0; background: linear-gradient(160deg, #98365b, #742342); color: #fff8fb; text-align: center; }
+.feast-section[hidden] { display: none; }
+.feast-star { display: block; width: 34px; height: 34px; margin: 0 auto 10px; fill: #f3cf83; }
+.feast-section h2 { color: #fff; margin-bottom: 26px; }
+.feast-grid, .feast-times { list-style: none; margin: 0; padding: 0; }
+.feast-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.feast-day { padding: 20px 14px 22px; border-radius: 11px; background: var(--surface); color: var(--ink); }
+.feast-date { margin: 0 0 12px; color: var(--green); }
+.feast-date span, .feast-date b { display: block; }
+.feast-date span { font-size: 17px; line-height: 1.3; }
+.feast-date b { font-family: var(--serif); font-size: 58px; font-weight: 400; line-height: 1.1; color: var(--wine); font-variant-numeric: lining-nums; }
+.feast-day h3 { margin: 0 0 12px; padding-top: 13px; border-top: 1px solid var(--line); font-family: var(--serif); font-size: 24px; font-weight: 400; line-height: 1.2; color: var(--wine); }
+.feast-info { display: flex; flex-direction: column; }
+.feast-note { order: 3; margin: 12px 0 0; font-size: 16px; line-height: 1.35; color: var(--muted); }
+.feast-times { display: grid; gap: 7px; font-size: 20px; font-variant-numeric: tabular-nums; }
+.feast-times li { padding: 4px 6px; border: 1px solid #f0d5e1; border-radius: 5px; background: #fbeaf1; color: var(--green); font-weight: 600; }
+.feast-quote { margin: 22px auto 0; max-width: 34em; font-family: var(--serif); font-size: 20px; font-style: italic; line-height: 1.45; text-wrap: balance; color: #fbe3ec; }
 
 /* Superficies claras, líneas discretas y jerarquía constante. */
 .container { width: min(1080px, calc(100% - 80px)); margin: 36px auto 48px; }
@@ -200,12 +219,15 @@ section h2 {
 .information-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 44px; align-items: start; }
 .information-text { min-width: 0; }
 .information-text h2 { margin-bottom: 20px; }
-.information-text p { margin: 0; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.information-text p, .information-contact p { margin: 0; padding: 15px 0; border-bottom: 1px solid var(--line); }
 .information-text p:first-of-type { padding-top: 0; }
 .information-text p:last-child { border: 0; padding-bottom: 0; }
-.information-text strong { color: var(--green); font-size: 14px; font-weight: 650; }
-.information-image { position: sticky; top: 24px; margin-top: 2px; }
-.information-image img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; border-radius: 9px; }
+.information-text strong, .information-contact strong { color: var(--green); font-size: 14px; font-weight: 650; }
+.information-contact { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 44px; }
+.information-contact p { padding: 18px 0; border: 0; border-top: 1px solid var(--line); }
+.information-contact p:last-child { padding-bottom: 0; }
+.information-image { align-self: stretch; }
+.information-image img { width: 100%; height: 100%; min-height: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; border-radius: 9px; }
 a { color: var(--wine); text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
 a:hover { color: var(--green); text-decoration-thickness: 2px; }
 a:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; border-radius: 2px; }
@@ -225,7 +247,7 @@ footer p:last-child { margin-top: 12px; font-size: 12px; }
     right: 14px;
     width: 76px;
     height: 106px;
-    background: url("images/rosas-rama.png") center / contain no-repeat;
+    background: url("images/rosas-rama.webp") center / contain no-repeat;
     transform: rotate(18deg);
     pointer-events: none;
     z-index: 0;
@@ -244,7 +266,7 @@ footer p:last-child { margin-top: 12px; font-size: 12px; }
     .mass-card h3 { font-size: 24px; }
     .mass-day { font-size: 22px; }
     .sacrament-grid h2 { font-size: 34px; }
-    .clergy-card h3, .information-text strong { font-size: 19px; }
+    .clergy-card h3, .information-text strong, .information-contact strong { font-size: 19px; }
     .clergy-card strong { font-size: 26px; }
     footer { font-size: 18px; }
     footer p:first-child { font-size: 26px; }
@@ -265,6 +287,16 @@ footer p:last-child { margin-top: 12px; font-size: 12px; }
     .clergy-grid { gap: 20px; }
     .clergy-card + .clergy-card { padding-left: 20px; }
     .information-layout { gap: 26px; }
+    .information-contact { column-gap: 26px; }
+    .feast-section { padding: 28px 22px 24px; }
+    .feast-grid { gap: 12px; }
+    .feast-day { padding: 16px 8px; }
+    .feast-date span { font-size: 14px; }
+    .feast-date b { font-size: 46px; }
+    .feast-day h3 { font-size: 20px; }
+    .feast-times { font-size: 16px; }
+    .feast-note { font-size: 14px; }
+    .feast-quote { font-size: 18px; }
 }
 
 @media (max-width: 620px) {
@@ -277,9 +309,22 @@ footer p:last-child { margin-top: 12px; font-size: 12px; }
     .header-virgin { width: 136px; height: 196px; }
     .parish-header::after { width: 260px; height: 260px; top: -5px; right: -145px; }
     .container { margin: 20px auto 28px; }
+    .feast-section { padding: 22px 14px 20px; }
+    .feast-star { width: 28px; height: 28px; margin-bottom: 8px; }
+    .feast-section h2 { font-size: 26px; margin-bottom: 18px; }
+    .feast-grid { grid-template-columns: 1fr; gap: 10px; }
+    .feast-day { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 11px; align-items: center; padding: 13px 12px 13px 8px; text-align: left; }
+    .feast-date { margin: 0; padding-right: 10px; border-right: 1px solid var(--line); text-align: center; }
+    .feast-date span { font-size: 13px; }
+    .feast-date b { font-size: 40px; }
+    .feast-day h3 { margin-bottom: 7px; padding: 0; border: 0; font-size: 21px; }
+    .feast-times { grid-template-columns: 1fr 1.18fr 1fr; gap: 5px; font-size: 14px; }
+    .feast-times li { padding: 3px 0; text-align: center; white-space: nowrap; }
+    .feast-note { order: 0; margin: -3px 0 8px; }
+    .feast-quote { margin-top: 16px; font-size: 17px; }
     section { padding: 24px 20px; margin-bottom: 16px; border-radius: 10px; }
     section h2 { font-size: 28px; margin-bottom: 22px; }
-    .with-roses, .sacrament-grid section { padding-top: 82px; }
+    .with-roses, .sacrament-grid section { padding-top: 50px; }
     .with-roses h2 { margin-inline: 0; }
     .with-roses::before, .with-roses::after { width: 76px; height: 76px; top: -15px; }
     .small-roses::before { width: 72px; height: 72px; }
@@ -298,13 +343,18 @@ footer p:last-child { margin-top: 12px; font-size: 12px; }
     .clergy-card + .clergy-card { padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--line); }
     .clergy-card h3 { margin-bottom: 6px; }
     .information-layout { grid-template-columns: 1fr; gap: 24px; }
-    .information-image { position: relative; top: auto; }
-    .information-image img { aspect-ratio: 1; }
+    .information-image { order: 3; }
+    .information-image img { height: auto; min-height: 0; aspect-ratio: 1; }
+    .information-contact { grid-template-columns: 1fr; margin-top: -24px; }
+    .information-text p:last-child { padding-bottom: 15px; }
+    .information-contact p { padding: 15px 0; }
+    .information-contact a { display: inline-block; padding: 5px 0; }
     footer { padding: 24px 20px; }
     footer p:first-child { font-size: 18px; }
 }
 
 @media (max-width: 360px) {
+    .feast-times { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .header-content { grid-template-columns: minmax(0, 1fr) 82px; }
     .header-virgin { width: 106px; height: 174px; }
     .mass-day { grid-template-columns: 1fr; gap: 2px; }
@@ -323,6 +373,7 @@ footer p:last-child { margin-top: 12px; font-size: 12px; }
     section, .sacrament-grid section { break-inside: avoid; box-shadow: none; }
     .with-roses::before, .with-roses::after, .parish-header::before,
     .parish-header::after, .header-space, .clergy-section::after { display: none; }
-    .information-image { position: relative; top: auto; }
+    .feast-section { background: white; color: black; }
+    .feast-section h2, .feast-quote { color: black; }
     footer { background: white; color: black; border-top: 1px solid #aaa; }
 }
