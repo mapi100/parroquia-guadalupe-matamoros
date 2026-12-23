@@ -259,18 +259,38 @@ footer p:last-child { margin-top: 12px; font-size: 12px; }
 
 /* Tipografía ampliada solo en computadora; celular y tableta sin cambios. */
 @media screen and (min-width: 901px) {
-    body { font-size: 22px; }
-    .header-text h1 { font-size: 58px; }
-    .header-text h2 { font-size: 20px; }
-    section h2 { font-size: 38px; }
-    .mass-card h3 { font-size: 24px; }
-    .mass-day { font-size: 22px; }
-    .sacrament-grid h2 { font-size: 34px; }
-    .clergy-card h3, .information-text strong, .information-contact strong { font-size: 19px; }
-    .clergy-card strong { font-size: 26px; }
-    footer { font-size: 18px; }
-    footer p:first-child { font-size: 26px; }
-    footer p:last-child { font-size: 16px; }
+    body { font-size: 19px; line-height: 1.55; }
+    .header-content { grid-template-columns: minmax(0, 1fr) 250px; padding: 14px 0 16px; }
+    .header-virgin { width: 250px; height: 250px; }
+    .parish-header::after { width: 350px; height: 350px; top: -62px; }
+    .parish-header::before, .header-space { width: 128px; height: 230px; }
+    .header-text h1 { font-size: 48px; margin-bottom: 14px; }
+    .header-text h2 { font-size: 17px; }
+    .header-text h2:first-child { margin-bottom: 10px; }
+    .container { margin-top: 26px; }
+    section { padding: 26px 32px; }
+    section h2 { font-size: 32px; margin-bottom: 20px; }
+    .with-roses { padding-top: 38px; }
+    .feast-section { padding: 20px 28px; }
+    .feast-star { width: 28px; height: 28px; margin-bottom: 4px; }
+    .feast-section h2 { margin-bottom: 16px; }
+    .feast-day { padding: 13px 14px 15px; }
+    .feast-date { margin-bottom: 8px; }
+    .feast-date span { font-size: 16px; }
+    .feast-date b { font-size: 46px; line-height: 1.05; }
+    .feast-day h3 { font-size: 22px; padding-top: 10px; margin-bottom: 9px; }
+    .feast-times { font-size: 18px; gap: 6px; }
+    .feast-times li { padding: 2px 6px; }
+    .feast-note { margin-top: 9px; }
+    .feast-quote { margin-top: 15px; font-size: 19px; }
+    .mass-card h3 { font-size: 21px; padding-bottom: 10px; }
+    .mass-day { font-size: 19px; padding: 8px 0; }
+    .sacrament-grid h2 { font-size: 29px; }
+    .clergy-card h3, .information-text strong, .information-contact strong { font-size: 17px; }
+    .clergy-card strong { font-size: 23px; }
+    footer { font-size: 16px; }
+    footer p:first-child { font-size: 22px; }
+    footer p:last-child { font-size: 14px; }
 }
 
 @media (max-width: 900px) {
