@@ -24,7 +24,7 @@
 
     <link rel="apple-touch-icon"
       href="images/Logo_Diocesis_Matamoros_Reynosa_512x512.png">
-    <link rel="stylesheet" href="style.css?v=ligeras-1">
+    <link rel="stylesheet" href="style.css?v=liturgia-1">
 </head>
 
 <body>
@@ -58,6 +58,15 @@
         </div>
 
     </header>
+
+    <!-- Año litúrgico: se calcula solo en liturgia.js -->
+    <aside class="liturgy" id="liturgia" aria-label="Año litúrgico" hidden>
+        <div class="liturgy-content">
+            <p><i aria-hidden="true"></i><b id="liturgia-tiempo"></b></p>
+            <p class="liturgy-next"><span id="liturgia-cuando"></span> <b id="liturgia-fiesta"></b> <time id="liturgia-fecha"></time></p>
+        </div>
+    </aside>
+    <script src="liturgia.js?v=1"></script>
 
 
     <!-- ========================================
