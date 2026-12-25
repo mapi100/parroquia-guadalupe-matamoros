@@ -155,7 +155,7 @@ section h2 {
     top: -19px;
     width: 100px;
     height: 100px;
-    background: url("images/rosa.png") left top / 200% 200% no-repeat;
+    background: url("images/rosa.webp") left top / 200% 200% no-repeat;
     pointer-events: none;
     z-index: 0;
 }
